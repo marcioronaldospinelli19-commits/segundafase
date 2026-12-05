@@ -8,7 +8,15 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-substitua-antes-de-pu
 DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
 if not DEBUG and SECRET_KEY == "dev-only-substitua-antes-de-publicar":
     raise ImproperlyConfigured("Configure DJANGO_SECRET_KEY no ambiente de produção.")
-ALLOWED_HOSTS = [host.strip() for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if host.strip()]
+
+
+ALLOWED_HOSTS = [
+'segundafase-zeta.vercel.app',
+'127.0.0.1'
+]
+
+
+
 CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if origin.strip()]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 ROOT_URLCONF = "config.urls"
