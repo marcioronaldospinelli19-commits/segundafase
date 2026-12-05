@@ -45,3 +45,66 @@ NORMAS = [
 
 CURSOS_DEMO = [{"id": str(n), "titulo": f"NR-{n} — {titulo}", "carga_horaria": str(horas)}
                for n, titulo, horas in NORMAS]
+
+URL_NR1 = "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/arquivos/normas-regulamentadoras/nr-01-atualizada-2024-i-1.pdf"
+
+MODALIDADE_EAD = {
+    "classe": "ead",
+    "filtros": "ead",
+    "rotulo": "EAD ou semipresencial possível",
+    "detalhe": "A parte teórica pode ser ofertada em EAD ou semipresencial se cumprir o Anexo II da NR-1. A parte prática só pode ser remota quando a NR específica permitir.",
+    "base": URL_NR1,
+    "base_rotulo": "NR-1, item 1.7.9 e Anexo II",
+}
+
+MODALIDADES_ESPECIAIS = {
+    10: {
+        "classe": "hibrido", "filtros": "ead pratica",
+        "rotulo": "Teoria EAD; prática presencial obrigatória",
+        "detalhe": "A NR-10 manda observar a NR-1 para os treinamentos e exige que o conteúdo prático seja presencial (item 10.9.13).",
+        "base": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/arquivos/normas-regulamentadoras/nr-10.pdf",
+        "base_rotulo": "NR-10, itens 10.9.1 e 10.9.13",
+    },
+    18: {
+        "classe": "hibrido", "filtros": "ead pratica",
+        "rotulo": "NR-18 básico presencial; demais conforme conteúdo",
+        "detalhe": "O treinamento básico da NR-18 é presencial (item 18.14.3). As demais capacitações seguem a NR-1 e o conteúdo específico, incluindo prática de máquinas e equipamentos.",
+        "base": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-18-atualizada-2025-1.pdf",
+        "base_rotulo": "NR-18, item 18.14",
+    },
+    31: {
+        "classe": "hibrido", "filtros": "ead pratica",
+        "rotulo": "Teoria EAD; prática presencial obrigatória",
+        "detalhe": "A NR-31 admite EAD ou semipresencial conforme o Anexo II da NR-1, mas determina que o conteúdo prático seja presencial (itens 31.2.6.9 e 31.2.6.9.1).",
+        "base": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/arquivos/normas-regulamentadoras/nr-31-atualizada-2022-retif.pdf",
+        "base_rotulo": "NR-31, itens 31.2.6.9 e 31.2.6.9.1",
+    },
+    33: {
+        "classe": "hibrido", "filtros": "ead pratica",
+        "rotulo": "Teoria EAD; prática presencial obrigatória",
+        "detalhe": "A capacitação segue a NR-1. Para os treinamentos inicial e periódico, a NR-33 exige parte prática de no mínimo 50% da carga horária; como a NR-33 não autoriza prática remota, essa parte deve ocorrer presencialmente.",
+        "base": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/arquivos/normas-regulamentadoras/nr-33-atualizada-2022-_retificada.pdf",
+        "base_rotulo": "NR-33, item 33.6 e Anexo III; NR-1, item 1.7.9.1",
+    },
+    35: {
+        "classe": "presencial", "filtros": "presencial",
+        "rotulo": "Treinamentos presenciais obrigatórios",
+        "detalhe": "Os treinamentos inicial, periódico e eventual da NR-35 devem ser presenciais, conforme a alteração de 2026. Há regra de transição para cursos híbridos já em andamento.",
+        "base": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/setembro/trabalho-em-altura-veja-o-que-muda-nos-treinamentos-e-nas-escadas-fixas-verticais",
+        "base_rotulo": "MTE: atualização da NR-35 em 2026",
+    },
+}
+
+SCENARIO_POR_NR = {
+    1: "office", 3: "construction", 4: "office", 5: "meeting", 6: "construction",
+    7: "health", 8: "construction", 9: "lab", 10: "electric", 11: "warehouse",
+    12: "industrial", 13: "industrial", 14: "industrial", 15: "chemical", 16: "industrial",
+    17: "office", 18: "construction", 19: "industrial", 20: "chemical", 21: "agriculture",
+    22: "mining", 23: "fire", 24: "health", 25: "cleaning", 26: "warehouse",
+    28: "office", 29: "marine", 30: "marine", 31: "agriculture", 32: "health",
+    33: "confined", 34: "marine", 35: "height", 36: "industrial", 37: "offshore", 38: "cleaning",
+}
+
+def modalidade_nr(numero):
+    """Retorna uma orientação de modalidade que pode ser filtrada no catálogo."""
+    return MODALIDADES_ESPECIAIS.get(numero, MODALIDADE_EAD)

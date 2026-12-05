@@ -15,9 +15,44 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 
 from . import storage
 from .models import Lead
-from .nrs import NORMAS
+from .nrs import NORMAS, SCENARIO_POR_NR, modalidade_nr
 
 MTE_NRS_URL = "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-paritaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes"
+
+NR18_CURSOS_ESPECIFICOS = [
+    {
+        "slug": "nr18-cadeira-suspensa",
+        "titulo": "NR-18 · Cadeira suspensa (balancim individual)",
+        "carga": "16 horas iniciais · mínimo de 8 horas práticas · reciclagem de 8 horas anual",
+        "resumo": "Operação e descida segura, ancoragem, inspeção, SPIQ independente, procedimentos e autorresgate.",
+        "modulos": ["Inspeção e identificação da cadeira, cabos, trava e capacidade", "Ancoragem da cadeira e ponto independente do SPIQ", "Montagem de conexão, operação e técnicas de descida", "Prática supervisionada, emergência e técnicas de autorresgate"],
+        "base": "NR-18, Anexo I (capacitação para utilização de cadeira suspensa) e itens 18.12.43 a 18.12.47",
+    },
+    {
+        "slug": "nr18-andaime-suspenso-balancim",
+        "titulo": "NR-18 · Andaime suspenso (balancim)",
+        "carga": "Carga horária definida pelo empregador conforme atividade e risco",
+        "resumo": "Rotina de verificação diária, sistema de suspensão, estabilidade, capacidade de carga e prevenção de quedas.",
+        "modulos": ["Partes do andaime, projeto, pontos de fixação e capacidade", "Verificação de cabos, guinchos, contrapesos e nivelamento", "Inspeção diária pelos usuários e registro de anomalias", "Prática no equipamento, SPIQ independente, isolamento e resposta a emergências"],
+        "base": "NR-18, itens 18.12.18 a 18.12.28; treinamento e procedimentos de verificação diária no item 18.12.23.1",
+    },
+    {
+        "slug": "nr18-operador-grua",
+        "titulo": "NR-18 · Operador de grua",
+        "carga": "80 horas iniciais · mínimo de 40 horas práticas · estágio supervisionado de 90 dias",
+        "resumo": "Operação, inspeção diária, sinalização, amarração, cargas suspensas, dispositivos de segurança e riscos próximos a redes elétricas.",
+        "modulos": ["Componentes, limites, inspeção diária e dispositivos de segurança", "Sinalização por gestos e rádio; isolamento da área de carga", "Amarração, capacidade, plano de cargas e prevenção de acidentes", "Prática supervisionada; estágio de 90 dias e regra de dispensa por experiência conforme NR-18"],
+        "base": "NR-18, Anexo I, Quadros de capacitação, itens 1.2 e 1.2.1",
+    },
+    {
+        "slug": "nr18-elevador-cremalheira",
+        "titulo": "NR-18 · Operador de elevador cremalheira",
+        "carga": "16 horas iniciais para operador de elevador; reciclagem de 4 horas anual",
+        "resumo": "Capacitação compatível com o equipamento do canteiro, comandos, limites, intertravamentos, inspeção e emergência.",
+        "modulos": ["Modelo do equipamento, manual, limites de operação e capacidade", "Comandos, portas, intertravamentos, freios e dispositivos de emergência", "Inspeção pré-uso, comunicação, embarque e transporte de cargas/pessoas", "Prática no modelo utilizado e procedimento para falha ou emergência"],
+        "base": "NR-18, itens 18.14.1 e 18.14.2 e Anexo I (operador de elevador)",
+    },
+]
 
 def whatsapp_comercial():
     numero = re.sub(r"\D", "", os.environ.get("MRS_WHATSAPP", "19993158706"))
@@ -48,7 +83,7 @@ def painel_logout(request):
 
 @ensure_csrf_cookie
 def home(request):
-    cursos = [{"numero": n, "titulo": titulo, "icone": ICONES_NR[idx % len(ICONES_NR)]} for idx, (n, titulo, _) in enumerate(NORMAS)]
+    cursos = [{"numero": n, "titulo": titulo, "icone": ICONES_NR[idx % len(ICONES_NR)], "modalidade": modalidade_nr(n), "cenario": SCENARIO_POR_NR.get(n, "industrial")} for idx, (n, titulo, _) in enumerate(NORMAS)]
     return render(request, "home.html", {"cursos": cursos, "whatsapp": whatsapp_comercial(), "email_vendas": os.environ.get("MRS_EMAIL_VENDAS", "mrssst@gmail.com").strip(), "checkout_url": os.environ.get("MRS_CHECKOUT_URL", "").strip()})
 
 def curso_publico(request, numero):
@@ -96,10 +131,11 @@ def curso_publico(request, numero):
         38:["Escopo e perigos nas atividades de limpeza urbana","Planejamento de rotas, equipamentos e sinalização","Coleta, manejo e prevenção de exposições","Comunicação de incidentes e controles"],
     }
     default = [f"Objetivo, campo de aplicação e termos da NR-{n}",f"Identificação dos perigos e riscos em {titulo.lower()}","Responsabilidades, medidas de prevenção e procedimentos","Inspeção, comunicação de riscos e resposta a incidentes"]
-    return render(request, "curso_publico.html", {"numero":n,"titulo":titulo,"icone":icons.get(n,"🛡️"),"modulos":modules.get(n,default),"whatsapp":whatsapp_comercial(),"email_vendas":os.environ.get("MRS_EMAIL_VENDAS", "mrssst@gmail.com").strip(),"checkout_url":os.environ.get("MRS_CHECKOUT_URL", "").strip(),"mte_url":MTE_NRS_URL})
+    return render(request, "curso_publico.html", {"numero":n,"titulo":titulo,"icone":icons.get(n,"🛡️"),"modulos":modules.get(n,default),"modalidade":modalidade_nr(n),"cenario":SCENARIO_POR_NR.get(n,"industrial"),"equipamentos_nr18":NR18_CURSOS_ESPECIFICOS if n == 18 else [],"whatsapp":whatsapp_comercial(),"email_vendas":os.environ.get("MRS_EMAIL_VENDAS", "mrssst@gmail.com").strip(),"checkout_url":os.environ.get("MRS_CHECKOUT_URL", "").strip(),"mte_url":MTE_NRS_URL})
 
 def contato_vendas(request):
     cursos = [(n, f"NR-{n} — {titulo}") for n,titulo,_ in NORMAS]
+    selecionado = request.GET.get("curso", "") or request.GET.get("nr", "")
     if request.method == "POST":
         if request.POST.get("site"):
             return render(request, "contato_sucesso.html")
@@ -111,7 +147,7 @@ def contato_vendas(request):
         else:
             Lead.objects.create(nome=nome[:200],email=email[:254],telefone=telefone[:40],curso=curso[:200],mensagem=mensagem[:3000],consentimento=True)
             return render(request,"contato_sucesso.html")
-    return render(request,"contato.html",{"cursos":cursos,"selecionado":request.GET.get("nr", ""),"whatsapp":whatsapp_comercial(),"email_vendas":os.environ.get("MRS_EMAIL_VENDAS", "mrssst@gmail.com").strip()})
+    return render(request,"contato.html",{"cursos":cursos,"selecionado":selecionado,"equipamentos_nr18":NR18_CURSOS_ESPECIFICOS,"whatsapp":whatsapp_comercial(),"email_vendas":os.environ.get("MRS_EMAIL_VENDAS", "mrssst@gmail.com").strip()})
 
 FORMAS_PAGAMENTO = {"debito": "Débito", "credito": "Crédito", "pix": "Pix", "hotmart": "Hotmart"}
 ICONES_NR = ["🛡", "🔎", "🚧", "🏢", "👥", "🦺", "🩺", "🏗", "⚗", "⚡", "📦", "⚙", "♨", "🔥", "🌡", "⚠", "🧍", "🏗", "💥", "⛽", "☀", "⛏", "🧯", "🚿", "♻", "🚸", "📄", "⚖", "⚓", "🚢", "🚜", "✚", "▧", "🛠", "🪜", "🥩", "🛢", "🧹"]
