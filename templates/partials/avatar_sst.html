@@ -1,0 +1,43 @@
+<svg class="sst-avatar sst-avatar--{{ scene }}{% if compact %} sst-avatar--compact{% endif %}" viewBox="0 0 280 330" role="img" aria-labelledby="avatar-title-{{ avatar_id }}-{{ nr_num }}" xmlns="http://www.w3.org/2000/svg">
+  <title id="avatar-title-{{ avatar_id }}-{{ nr_num }}">Instrutor MRS em cenário de SST da NR-{{ nr_num }}</title>
+  <defs>
+    <linearGradient id="skin-{{ avatar_id }}-{{ nr_num }}" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9b5a3e"/><stop offset=".42" stop-color="#d59a70"/><stop offset="1" stop-color="#85503c"/></linearGradient>
+    <linearGradient id="jacket-{{ avatar_id }}-{{ nr_num }}" x1="0" x2="1"><stop stop-color="#202f3d"/><stop offset=".5" stop-color="#394d5d"/><stop offset="1" stop-color="#1e2b37"/></linearGradient>
+    <linearGradient id="helmet-{{ avatar_id }}-{{ nr_num }}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffe07a"/><stop offset=".55" stop-color="#efb51e"/><stop offset="1" stop-color="#a96b0b"/></linearGradient>
+    <radialGradient id="scene-{{ avatar_id }}-{{ nr_num }}" cx=".34" cy=".2"><stop stop-color="#fff"/><stop offset=".48" stop-color="#eef1f0"/><stop offset="1" stop-color="#cbd0ce"/></radialGradient>
+    <filter id="shadow-{{ avatar_id }}-{{ nr_num }}" x="-40%" y="-30%" width="180%" height="190%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect x="8" y="8" width="264" height="314" rx="28" fill="url(#scene-{{ avatar_id }}-{{ nr_num }})"/>
+  <circle cx="211" cy="72" r="38" fill="#fff" opacity=".42"/>
+  <path class="sst-scene-line" d="M23 246h234M31 92h44M213 117h35M31 125h25"/>
+  <path class="sst-scene-prop" d="M216 191v-63h25v63m-34 0h44M34 211h34v35H34z"/>
+  <ellipse cx="140" cy="292" rx="70" ry="16" fill="#27312e" opacity=".2" filter="url(#shadow-{{ avatar_id }}-{{ nr_num }})"/>
+  <g class="sst-worker">
+    <path class="sst-trousers" d="m105 218 70 0 10 68-28 0-9-42-8 42h-29l-6-42-8 42H78z"/>
+    <path class="sst-boot" d="M78 280h29v11q-2 8-33 8h-11q-5-3 0-9zm69 0h29l18 12q4 6-4 8h-39q-5-3-4-8z"/>
+    <path class="sst-neck" d="M124 139h32v34h-32z" fill="url(#skin-{{ avatar_id }}-{{ nr_num }})"/>
+    <path class="sst-arm" d="M104 170q-20 3-29 30l-8 35q-1 11 10 13 9 1 13-10l15-28m61-40q20 4 29 30l8 35q1 11-10 13-9 1-13-10l-15-28"/>
+    <path class="sst-hand" d="m65 229-8 11q-3 8 3 12 6 4 12-2l7-12m128-9 8 11q3 8-3 12-6 4-12-2l-7-12"/>
+    <path class="sst-jacket" fill="url(#jacket-{{ avatar_id }}-{{ nr_num }})" d="M110 164q15-11 30-11t30 11l17 59q-22 12-47 12t-47-12z"/>
+    <path class="sst-vest" d="m113 167 20 7-8 59-23-5zm44 0-20 7 8 59 23-5z"/>
+    <path class="sst-reflective" d="m105 204 27 7-2 8-28-7zm43 7 27-7 3 8-28 7z"/>
+    <path class="sst-shirt" d="m130 169 10 13 10-13-5-5h-10z"/>
+    <g class="sst-fall-protection" aria-label="Cinto paraquedista com talabarte duplo">
+      <path class="sst-harness" d="m119 168 21 29 21-29M140 197v33M111 211l29 9 29-9M119 219l8 25m34-25-8 25"/>
+      <path class="sst-double-lanyard" d="m125 173-13-12q-7-7-12-17m55 29 13-12q7-7 12-17"/>
+      <path class="sst-carabiner" d="M98 140q-8 4-4 12l6 7q5 2 8-3l-6-8m82-8q8 4 4 12l-6 7q-5 2-8-3l6-8"/>
+      <circle class="sst-anchor-point" cx="100" cy="142" r="4"/><circle class="sst-anchor-point" cx="180" cy="142" r="4"/>
+    </g>
+    <path class="sst-face" d="M113 105q0-38 27-39t27 39v22q-1 22-27 26-26-5-27-26z" fill="url(#skin-{{ avatar_id }}-{{ nr_num }})"/>
+    <path class="sst-hair" d="M111 108q-7-42 23-48 31-8 38 24l-5 18q-8-12-9-25-14 13-45 14z"/>
+    <path class="sst-brow" d="m119 111 12-3m17 0 12 3"/>
+    <ellipse class="sst-eye" cx="126" cy="116" rx="2.6" ry="3.2"/><ellipse class="sst-eye" cx="154" cy="116" rx="2.6" ry="3.2"/>
+    <path class="sst-nose" d="m140 116-3 13 6 2"/>
+    <path class="sst-beard" d="M119 133q21 8 42 0-3 18-21 20-17-2-21-20"/>
+    <path class="sst-mouth" d="M133 136q7 4 14 0"/>
+    <path class="sst-helmet" fill="url(#helmet-{{ avatar_id }}-{{ nr_num }})" d="M103 101q2-34 37-36 34 2 37 36l-10 1q-5-25-27-25-22 0-27 25z"/>
+    <path class="sst-helmet-brim" d="M99 101q41-11 82 0-2 9-7 10h-68q-6-3-7-10"/>
+    <path class="sst-helmet-ridge" d="M139 66v29"/>
+  </g>
+  <g class="sst-badge"><rect x="182" y="245" width="58" height="25" rx="12"/><text x="211" y="262" text-anchor="middle">MRS · NR-{{ nr_num }}</text></g>
+</svg>
