@@ -11,7 +11,8 @@ if not DEBUG and SECRET_KEY == "dev-only-substitua-antes-de-publicar":
 
 
 ALLOWED_HOSTS = [
-'segundafase-zeta.vercel.app',
+'segundafase-marcio-8188.vercel.app',
+'.vercel.app',
 '127.0.0.1'
 ]
 
