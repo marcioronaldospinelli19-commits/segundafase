@@ -1,0 +1,32 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Painel{% endblock %} · MRS ENGENHARIA E SEGURANÇA DO TRABALHO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="{% static 'styles.css' %}?v=9" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">MRS</span><span>MRS<small>ENGENHARIA E SEGURANÇA</small></span></a>
+    <div class="side-label">MENU PRINCIPAL</div>
+    <nav class="nav flex-column">
+      <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span>▦</span> Visão geral</a>
+      <a class="nav-link {% if 'aluno' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'alunos' %}"><span>♙</span> Alunos</a>
+      <a class="nav-link {% if 'curso' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'cursos' %}"><span>▤</span> Cursos</a>
+      <a class="nav-link {% if 'matricula' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'matriculas' %}"><span>⇄</span> Matrículas</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'painel_leads' %}active{% endif %}" href="{% url 'painel_leads' %}"><span>✉</span> Pedidos comerciais</a>
+    </nav>
+    <div class="sidebar-foot"><span class="status-dot"></span> Banco de dados ativo</div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div class="company-lockup"><img class="company-photo" src="{% static 'mrs-logo.jpg' %}" alt="Mascote da MRS com capacete de segurança"><div><span class="eyebrow">GESTÃO PRIVADA DE TREINAMENTOS</span><h1>MRS ENGENHARIA E SEGURANÇA DO TRABALHO</h1></div></div><a class="btn btn-light" href="{% url 'painel_logout' %}">Sair ↗</a></header>
+    {% if messages %}<div class="message-stack">{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+    <footer>© 2026 MRS ENGENHARIA E SEGURANÇA DO TRABALHO <span>•</span> Gestão de treinamentos</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>{% block scripts %}{% endblock %}
+</body>
+</html>
+
